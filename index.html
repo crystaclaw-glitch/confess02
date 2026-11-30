@@ -9,7 +9,8 @@
 html,body{height:100%;overflow:hidden}
 body{font-family:'Jost',sans-serif;font-weight:400;background:radial-gradient(circle at 30% 20%,#cfc6b8,#8f8a80 80%);color:var(--ink)}
 button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
-.slide{position:absolute;left:50%;top:50%;width:100vw;height:100svh;translate:-50% -50%;container-type:size;font-size:clamp(14px,4.4cqw,24px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9em;padding:3.4em 1.6em 3em;text-align:center;overflow:hidden;opacity:0;visibility:hidden;scale:.97;transition:.5s,visibility 0s .5s}
+.slide{position:absolute;left:50%;top:50%;width:100vw;height:100svh;translate:-50% -50%;container-type:size;font-size:clamp(14px,4.4cqw,24px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9em;padding:3.4em 1.6em 3em;text-align:center;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;opacity:0;visibility:hidden;scale:.97;transition:.5s,visibility 0s .5s}
+.slide::-webkit-scrollbar{display:none}.slide::before,.slide::after{content:"";flex:1 0 0}.slide>*{flex-shrink:0}.ask{display:contents}
 .slide.on{opacity:1;visibility:visible;scale:1;transition-delay:0s}
 @media(min-width:700px){.slide{height:min(94svh,900px);width:calc(min(94svh,900px)*.8);box-shadow:0 30px 80px #0006}}
 .d{background:repeating-linear-gradient(115deg,#fff1 0 2px,transparent 2px 9px),radial-gradient(circle at 30% 20%,var(--g2),#0c2017 75%);color:var(--cr)}
@@ -49,18 +50,18 @@ p{line-height:1.45;max-width:24em}
 .pol small{position:absolute;left:0;right:0;bottom:.25em;font:600 1.05em Caveat;color:var(--ink)}.stack{display:flex;flex-direction:column;align-items:center;flex:1}.stack .pol{width:min(100%,19cqh)}.stack .pol+.pol{margin-top:-1.4em}.row>.pol{flex:0 0 44%;max-width:26cqh}
 .ck{list-style:none;text-align:left;font-size:.9em;display:grid;gap:.35em}.ck li::before{content:"✔ ";color:var(--g2)}
 /* s5 */
-.env2{position:relative;width:72%;aspect-ratio:1.4;cursor:pointer;margin:1.2em 0}
+.env2{position:relative;width:72%;aspect-ratio:1.4;cursor:pointer;margin:2.6em 0 1.2em}
 .env2 .b{position:absolute;inset:0;background:#d8cba9;border-radius:.3em;box-shadow:0 14px 30px #0006}
 .env2 .c{position:absolute;left:8%;right:8%;top:10%;bottom:10%;background:#fff;color:var(--ink);display:grid;place-items:center;padding:.6em;font-size:.8em;transition:.9s .4s;z-index:1}
-.env2 .f{position:absolute;left:0;right:0;top:0;height:60%;background:var(--bg);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.6s;z-index:3}
-.env2 .k{position:absolute;inset:0;background:var(--bg);clip-path:polygon(0 100%,50% 35%,100% 100%);z-index:2;border-radius:.3em}
+.env2 .f{position:absolute;left:0;right:0;top:0;height:55%;background:var(--bg);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.6s;z-index:3}
+.env2 .k{position:absolute;inset:0;background:var(--bg);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;border-radius:.3em}
 .env2.open .f{rotate:x 180deg;z-index:0}.env2.open .c{translate:0 -45%}
 .pulse{animation:pl 1.6s infinite}@keyframes pl{50%{scale:1.04}}
 /* s6 */
 .q{font-size:1.55em;font-weight:300;line-height:1.2;max-width:15em}
 .ans{display:grid;gap:.7em;width:100%;max-width:19em}
 #win{display:none;flex-direction:column;align-items:center;gap:.8em;z-index:3}
-.done #win{display:flex}.done .ask{display:none}
+.done #win{display:flex}.done .ask,.done .bk{display:none}
 .keep{background:var(--g);color:var(--cr);padding:1em 1.4em;border-radius:.4em;rotate:-2deg;box-shadow:0 12px 28px #0005;border:3px double var(--sg);width:16em}
 .keep small{display:block;font-size:.55em;letter-spacing:.2em}.keep .sc{font-size:1.9em;color:var(--sg)}
 #cv{position:fixed;inset:0;pointer-events:none;z-index:50}
@@ -99,8 +100,8 @@ p{line-height:1.45;max-width:24em}
  <div class="env2 pulse" id="e2"><div class="b"></div><div class="c">There's actually something I've been wanting to ask you.</div><div class="k"></div><div class="f"></div></div>
  <button class="btn go" id="ask" hidden>Ask me →</button></section>
 
-<section class="slide l" id="s5"><span class="tag">6/6</span><span class="tr">one last thing</span><button class="bk back ask">←</button><i class="rings"></i>
- <div class="ask" style="display:contents">
+<section class="slide l" id="s5"><span class="tag">6/6</span><span class="tr">one last thing</span><button class="bk back">←</button><i class="rings"></i>
+ <div class="ask">
  <span class="sc">One last thing, La Solasta...</span>
  <div class="q">Okay, so here's my pitch: I'm already your biggest fan, so how would you feel about <span class="hl">making it official</span> and being my girlfriend?</div>
  <p style="font-size:.85em">No grand promises of perfection. Just good company, terrible jokes, way too many photos of you, and seeing where this goes.</p>
@@ -112,7 +113,7 @@ p{line-height:1.45;max-width:24em}
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],S=$$('.slide');let n=0;
-function show(i){S[n].classList.remove('on');n=i;S[n].classList.add('on')}
+function show(i){S[n].classList.remove('on');n=i;S[n].classList.add('on');S[n].scrollTop=0}
 $$('.go').forEach(b=>b.onclick=()=>show(n+1));$$('.back').forEach(b=>b.onclick=()=>show(n-1));
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&!S[n].querySelector('.go[hidden]')&&n<4)show(n+1);if(e.key==='ArrowLeft'&&n>0)show(n-1)});
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
@@ -132,7 +133,7 @@ function add(x,y,k,v,ch){for(let i=0;i<k;i++){const a=Math.random()*6.28,s=Math.
 const glit=(x,y)=>add(x,y,30,7,['✦','·','✧']);
 function lp(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.99;p.l--;p.r+=.1;cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.col;cx.font=p.s+'px serif';cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillText(p.c,0,0);cx.restore()});P.length?requestAnimationFrame(lp):(run=0,cx.clearRect(0,0,cv.width,cv.height))}
 /* yes: celebrate + notify him once */
-let sent=0;$$('.yes').forEach(b=>b.onclick=()=>{$('#s5').classList.add('done');[0,300,700].forEach(t=>setTimeout(()=>add(innerWidth/2,innerHeight*.45,70,16,['✦','♥','▪','✧','♥']),t));
+let sent=0;$$('.yes').forEach(b=>b.onclick=()=>{$('#s5').classList.add('done');$('#s5').scrollTop=0;[0,300,700].forEach(t=>setTimeout(()=>add(innerWidth/2,innerHeight*.45,70,16,['✦','♥','▪','✧','♥']),t));
  if(!sent){sent=1;fetch('/api/yes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({choice:b.textContent})}).catch(()=>{})}});
 $('#again').onclick=()=>location.reload();
 /* keepsake */
